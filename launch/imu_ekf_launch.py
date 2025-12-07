@@ -1,3 +1,4 @@
+# Обновленный launch файл с рекомендуемыми параметрами
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -18,7 +19,7 @@ def generate_launch_description():
     
     declare_initial_orientation_cmd = DeclareLaunchArgument(
         'initial_orientation',
-        default_value='[0.0, 0.0, 0.0, 1.0]',
+        default_value='[0.0, 0.0, 0.0, 1.0]',  # Единичный кватернион (нет вращения)
         description='Начальная ориентация в виде кватерниона [x, y, z, w].'
     )
     
@@ -28,16 +29,16 @@ def generate_launch_description():
         description='Начальная скорость [vx, vy, vz] в м/с.'
     )
     
-    # Параметры ковариаций
+    # Параметры ковариаций (критически важные для стабильности фильтра)
     declare_process_noise_covariance_cmd = DeclareLaunchArgument(
         'process_noise_covariance',
-        default_value='0.1',
+        default_value='0.001',  # Небольшое значение для доверия модели
         description='Ковариационная матрица шума процесса Q.'
     )
     
     declare_measurement_noise_covariance_cmd = DeclareLaunchArgument(
         'measurement_noise_covariance',
-        default_value='0.01',
+        default_value='0.1',  # Больше доверия измерениям для начала
         description='Ковариационная матрица шума измерений R.'
     )
     
@@ -54,35 +55,35 @@ def generate_launch_description():
         description='Имя дочерней системы координат для одометрии.'
     )
     
-    # Параметры IMU (оставляем без изменений)
+    # Параметры IMU (на основе реальных характеристик датчиков PX4)
     declare_imu_noise_acceleration_cmd = DeclareLaunchArgument(
         'imu_noise_acceleration',
-        default_value='0.05',
+        default_value='0.2',  # Реалистичное значение для шума акселерометра
         description='Шум ускорения IMU (м/с^2).'
     )
     
     declare_imu_noise_angular_velocity_cmd = DeclareLaunchArgument(
         'imu_noise_angular_velocity',
-        default_value='0.01',
+        default_value='0.05',  # Реалистичное значение для шума гироскопа
         description='Шум угловой скорости IMU (рад/с).'
     )
     
     declare_imu_bias_correlation_time_cmd = DeclareLaunchArgument(
         'imu_bias_correlation_time',
-        default_value='1000.0',
+        default_value='300.0',  # Среднее время корреляции для смещения
         description='Время корреляции смещения IMU (с).'
     )
     
-    # Параметры фильтрации (оставляем без изменений)
+    # Параметры фильтрации
     declare_update_rate_cmd = DeclareLaunchArgument(
         'update_rate',
-        default_value='200.0',
+        default_value='100.0',  # Стандартная частота для PX4 SITL
         description='Частота обновления фильтра (Гц).'
     )
       
     declare_complementary_filter_tau_cmd = DeclareLaunchArgument(
         'complementary_filter_tau',
-        default_value='0.5',
+        default_value='0.1',  # Небольшая постоянная времени для большего доверия гироскопу
         description='Постоянная времени комплементарного фильтра (с).'
     )
        

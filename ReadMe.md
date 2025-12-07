@@ -21,8 +21,6 @@ imu_kalman_filter/
 ├── package.xml                 # Манифест ROS 2 пакета
 ├── launch/
 │   └── imu_ekf_launch.py       # Launch файл для запуска узла
-├── config/
-│   └── ekf_visualization.rviz  # Конфигурация RViz для визуализации
 ├── include/
 │   └── imu_kalman_filter/
 │       ├── ekf_estimator.hpp   # Заголовочный файл для EKF оценщика
@@ -44,10 +42,6 @@ imu_kalman_filter/
 #### Папка launch
 
 - **imu_ekf_launch.py**: Launch файл для запуска узла фильтра Калмана и визуализации в RViz. Содержит параметры конфигурации по умолчанию для удобства настройки системы.
-
-#### Папка config
-
-- **ekf_visualization.rviz**: Конфигурационный файл для RViz, определяющий настройки визуализации одометрии и данных IMU.
 
 #### Папка include/imu_kalman_filter
 
